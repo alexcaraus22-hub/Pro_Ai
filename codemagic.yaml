@@ -4,12 +4,16 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 15
     scripts:
-      - name: Unzip Xcode Project
+      - name: Prepare Valid Xcode Project
         script: |
           unzip -o Pro_Ai_iOS.zip
+          rm -rf Pro_Ai.xcodeproj
+          brew install xcodegen
+          xcodegen generate
           ls -la
       - name: Build Unsigned IPA
         script: |
+          set -e
           PROJECT_NAME=$(ls -d *.xcodeproj | head -n 1)
           SCHEME_NAME=$(xcodebuild -list -project "$PROJECT_NAME" | awk '/Schemes:/,0' | sed -n '2p' | xargs)
           xcodebuild -project "$PROJECT_NAME" \
