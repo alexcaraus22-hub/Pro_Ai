@@ -7,16 +7,35 @@ workflows:
       - name: Prepare Valid Xcode Project
         script: |
           unzip -o Pro_Ai_iOS.zip
-          rm -rf Pro_Ai.xcodeproj
+          rm -rf *.xcodeproj
+          cat << 'EOF' > project.yml
+          name: Pro_Ai
+          options:
+            bundleIdPrefix: com.alexcaraus
+          targets:
+            Pro_Ai:
+              type: application
+              platform: iOS
+              deploymentTarget: "16.0"
+              sources:
+                - path: .
+                  excludes:
+                    - "*.zip"
+                    - "*.yml"
+                    - "*.yaml"
+              settings:
+                base:
+                  PRODUCT_BUNDLE_IDENTIFIER: com.alexcaraus.proai
+                  INFOPLIST_FILE: Info.plist
+                  GENERATE_INFOPLIST_FILE: YES
+          EOF
           brew install xcodegen
           xcodegen generate
-          ls -la
       - name: Build Unsigned IPA
         script: |
           set -e
-          PROJECT_NAME=$(ls -d *.xcodeproj | head -n 1)
-          xcodebuild -project "$PROJECT_NAME" \
-            -alltargets \
+          xcodebuild -project Pro_Ai.xcodeproj \
+            -target Pro_Ai \
             -configuration Release \
             -sdk iphoneos \
             CONFIGURATION_BUILD_DIR="$PWD/build" \
