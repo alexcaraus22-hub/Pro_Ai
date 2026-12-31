@@ -4,10 +4,10 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 15
     scripts:
-      - name: Unzip and Generate Xcode Project
+      - name: Unzip Xcode Project
         script: |
           unzip -o Pro_Ai_iOS.zip
-          xcodegen generate
+          ls -la
       - name: Build Unsigned IPA
         script: |
           PROJECT_NAME=$(ls -d *.xcodeproj | head -n 1)
