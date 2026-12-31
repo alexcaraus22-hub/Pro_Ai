@@ -15,9 +15,8 @@ workflows:
         script: |
           set -e
           PROJECT_NAME=$(ls -d *.xcodeproj | head -n 1)
-          SCHEME_NAME=$(xcodebuild -list -project "$PROJECT_NAME" | awk '/Schemes:/,0' | sed -n '2p' | xargs)
           xcodebuild -project "$PROJECT_NAME" \
-            -scheme "$SCHEME_NAME" \
+            -alltargets \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
