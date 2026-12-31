@@ -46,5 +46,6 @@ workflows:
           mkdir -p Payload
           cp -r build/*.app Payload/
           zip -r Pro_Ai_iOS.ipa Payload
+          zip Pro_Ai_iOS_IPA.zip Pro_Ai_iOS.ipa
     artifacts:
-      - Pro_Ai_iOS.ipa
+      - Pro_Ai_iOS_IPA.zip
