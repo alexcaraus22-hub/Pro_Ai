@@ -19,13 +19,13 @@ workflows:
             -alltargets \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            CONFIGURATION_BUILD_DIR="$PWD/build" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
             clean build
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/*.app Payload/
+          cp -r build/*.app Payload/
           zip -r Pro_Ai_iOS.ipa Payload
     artifacts:
       - Pro_Ai_iOS.ipa
