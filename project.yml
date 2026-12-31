@@ -1,0 +1,19 @@
+name: Pro_Ai iOS Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Check Xcode
+        run: xcodebuild -version
+
+      - name: Build IPA
+        run: |
+          echo "Pregătim compilarea Pro_Ai"
